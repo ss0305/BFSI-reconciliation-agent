@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# Evidence logs are committed; scratch/live logs are not.
+logs/*.jsonl
+!logs/runs_v1.jsonl
+!logs/runs_v2.jsonl
+!logs/stress_v2.jsonl
+!logs/runs_v2_rerun.jsonl
+!logs/runs_v2_rerun2.jsonl
+!logs/runs_v2_rerun3.jsonl

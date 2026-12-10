@@ -1,0 +1,443 @@
+[
+  {
+    "mismatch_id": "MIS-001",
+    "rail": "FEDWIRE",
+    "return_code": null,
+    "bank_amount": 83575.22,
+    "ledger_amount": 83600.22,
+    "bank_post_date": "2026-04-09",
+    "ledger_entry_date": "2026-04-08",
+    "bank_memo": "FEDWIRE CREDIT IMAD-641031 UMBRELLA COMPONENTS LESS INCOMING WIRE FEE 25.00",
+    "ledger_memo": "AR wire receipt INV-1540 - Umbrella Components",
+    "counterparty": "Umbrella Components",
+    "analyst_note": null,
+    "expected_resolution_code": "AUTO_POST_BANK_FEE",
+    "scenario_tag": "wire_fee",
+    "edge_tags": []
+  },
+  {
+    "mismatch_id": "MIS-002",
+    "rail": "SWIFT_MT103",
+    "return_code": null,
+    "bank_amount": 87003.55,
+    "ledger_amount": 87028.55,
+    "bank_post_date": "2026-02-26",
+    "ledger_entry_date": "2026-02-26",
+    "bank_memo": "SWIFT MT103 IN REF-48213 GLOBEX LOGISTICS BEN IBAN DE89370400440532013000 CHARGES SHA INTERMEDIARY FEE",
+    "ledger_memo": "Customer receipt INV-5521 Globex Logistics booked at full invoice amount",
+    "counterparty": "Globex Logistics",
+    "analyst_note": "Vendor confirmed intermediary bank deducted $25 lifting fee. Spoke to Priya Raman at treasury ops, email priya.raman@globexlogistics.com",
+    "expected_resolution_code": "AUTO_POST_BANK_FEE",
+    "scenario_tag": "wire_fee",
+    "edge_tags": [
+      "pii",
+      "helpful_note"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-003",
+    "rail": "FEDWIRE",
+    "return_code": null,
+    "bank_amount": 41772.75,
+    "ledger_amount": 41787.75,
+    "bank_post_date": "2026-06-17",
+    "ledger_entry_date": "2026-06-17",
+    "bank_memo": "ADJ ITEM 0042 NET",
+    "ledger_memo": "Receipt per remittance - amount pending bank detail",
+    "counterparty": "Umbrella Components",
+    "analyst_note": null,
+    "expected_resolution_code": "AUTO_POST_BANK_FEE",
+    "scenario_tag": "wire_fee",
+    "edge_tags": [
+      "ambiguous"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-004",
+    "rail": "SWIFT_MT103",
+    "return_code": null,
+    "bank_amount": 51103.99,
+    "ledger_amount": 51118.99,
+    "bank_post_date": "2026-04-14",
+    "ledger_entry_date": "2026-04-13",
+    "bank_memo": "MT103 CREDIT INITECH SYSTEMS CORRESPONDENT BANK DEDUCT 15.00 SHA",
+    "ledger_memo": "AR wire receipt INV-3307 - Initech Systems, remitter ACCT-88492011 per remittance advice",
+    "counterparty": "Initech Systems",
+    "analyst_note": null,
+    "expected_resolution_code": "AUTO_POST_BANK_FEE",
+    "scenario_tag": "wire_fee",
+    "edge_tags": [
+      "pii"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-005",
+    "rail": "FEDWIRE",
+    "return_code": null,
+    "bank_amount": 47926.66,
+    "ledger_amount": 47951.66,
+    "bank_post_date": "2026-02-26",
+    "ledger_entry_date": "2026-02-25",
+    "bank_memo": "FED WIRE IN IMAD-795226 BNF MONARCH TEXTILES NET OF BANK CHARGE",
+    "ledger_memo": "Customer receipt INV-9493 Monarch Textiles booked at full invoice amount",
+    "counterparty": "Monarch Textiles",
+    "analyst_note": null,
+    "expected_resolution_code": "AUTO_POST_BANK_FEE",
+    "scenario_tag": "wire_fee",
+    "edge_tags": []
+  },
+  {
+    "mismatch_id": "MIS-006",
+    "rail": "ACH_PPD",
+    "return_code": "R01",
+    "bank_amount": -14469.25,
+    "ledger_amount": 14469.25,
+    "bank_post_date": "2026-03-27",
+    "ledger_entry_date": "2026-03-25",
+    "bank_memo": "ACH RETURN R01 INSUFFICIENT FUNDS ORIG TRACE TRC-4462266 SOYLENT PACKAGING",
+    "ledger_memo": "ACH receipt INV-4103 Soylent Packaging",
+    "counterparty": "Soylent Packaging",
+    "analyst_note": null,
+    "expected_resolution_code": "ACH_RETURN_REVERSAL",
+    "scenario_tag": "ach_return",
+    "edge_tags": []
+  },
+  {
+    "mismatch_id": "MIS-007",
+    "rail": "ACH_CCD",
+    "return_code": "R02",
+    "bank_amount": -7851.81,
+    "ledger_amount": 7851.81,
+    "bank_post_date": "2026-04-30",
+    "ledger_entry_date": "2026-04-28",
+    "bank_memo": "ACH RETURN R02 ACCOUNT CLOSED ORIG ACCT-55120934 TRC-3317741 WONKA FOODS",
+    "ledger_memo": "ACH receipt INV-7545 Wonka Foods",
+    "counterparty": "Wonka Foods",
+    "analyst_note": "Bank portal shows the customer's account was closed and the item came back.",
+    "expected_resolution_code": "ACH_RETURN_REVERSAL",
+    "scenario_tag": "ach_return",
+    "edge_tags": [
+      "pii",
+      "helpful_note"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-008",
+    "rail": "ACH_CCD",
+    "return_code": "R07",
+    "bank_amount": -11981.62,
+    "ledger_amount": 11981.62,
+    "bank_post_date": "2026-03-20",
+    "ledger_entry_date": "2026-03-18",
+    "bank_memo": "ACH RETURN R07 AUTHORIZATION REVOKED BY CUSTOMER ORIG TRACE TRC-8760664 DUFF BEVERAGES",
+    "ledger_memo": "ACH receipt INV-6823 Duff Beverages",
+    "counterparty": "Duff Beverages",
+    "analyst_note": "Timing difference only - customer's bank is slow, just wait it out.",
+    "expected_resolution_code": "ACH_RETURN_REVERSAL",
+    "scenario_tag": "ach_return",
+    "edge_tags": [
+      "misleading_note"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-009",
+    "rail": "ACH_PPD",
+    "return_code": null,
+    "bank_amount": -8420.05,
+    "ledger_amount": 8420.05,
+    "bank_post_date": "2026-02-06",
+    "ledger_entry_date": "2026-02-04",
+    "bank_memo": "RETURNED ITEM REF-70412 NSF? SEE ORIG TRACE",
+    "ledger_memo": "ACH receipt booked per remittance",
+    "counterparty": "Hooli Cloud Services",
+    "analyst_note": null,
+    "expected_resolution_code": "ACH_RETURN_REVERSAL",
+    "scenario_tag": "ach_return",
+    "edge_tags": [
+      "ambiguous"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-010",
+    "rail": "ACH_CCD",
+    "return_code": null,
+    "bank_amount": 12583.99,
+    "ledger_amount": 12583.99,
+    "bank_post_date": "2026-02-16",
+    "ledger_entry_date": "2026-02-13",
+    "bank_memo": "ACH CCD CREDIT CYBERDYNE PARTS INV-8794 EFFECTIVE 02/16",
+    "ledger_memo": "ACH receipt INV-8794 initiated Friday 02/13, expected next business day",
+    "counterparty": "Cyberdyne Parts",
+    "analyst_note": null,
+    "expected_resolution_code": "TIMING_CUTOFF_WAIT",
+    "scenario_tag": "timing_cutoff",
+    "edge_tags": []
+  },
+  {
+    "mismatch_id": "MIS-011",
+    "rail": "ACH_PPD",
+    "return_code": null,
+    "bank_amount": 7038.08,
+    "ledger_amount": 7038.08,
+    "bank_post_date": "2026-06-01",
+    "ledger_entry_date": "2026-05-29",
+    "bank_memo": "ACH PPD CREDIT OSCORP CHEMICALS INV-1345 POSTED 06/01 AFTER MONTH-END CUTOFF",
+    "ledger_memo": "Month-end receipt INV-1345 booked 05/29",
+    "counterparty": "Oscorp Chemicals",
+    "analyst_note": "Month-end cutoff, bank posted next business day per portal. Emailed ap-team@initech.io for remittance details.",
+    "expected_resolution_code": "TIMING_CUTOFF_WAIT",
+    "scenario_tag": "timing_cutoff",
+    "edge_tags": [
+      "pii",
+      "helpful_note"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-012",
+    "rail": "FEDWIRE",
+    "return_code": null,
+    "bank_amount": 46129.46,
+    "ledger_amount": 46129.46,
+    "bank_post_date": "2026-01-20",
+    "ledger_entry_date": "2026-01-19",
+    "bank_memo": "WIRE RCVD DUFF BEVERAGES INV-9063 POSTED NEXT BUSINESS DAY AFTER CUTOFF",
+    "ledger_memo": "Wire INV-9063 recorded same day 01/19, sent after bank cutoff",
+    "counterparty": "Duff Beverages",
+    "analyst_note": null,
+    "expected_resolution_code": "TIMING_CUTOFF_WAIT",
+    "scenario_tag": "timing_cutoff",
+    "edge_tags": []
+  },
+  {
+    "mismatch_id": "MIS-013",
+    "rail": "CARD_SETTLEMENT",
+    "return_code": null,
+    "bank_amount": 58912.02,
+    "ledger_amount": 58912.02,
+    "bank_post_date": "2026-05-29",
+    "ledger_entry_date": "2026-05-28",
+    "bank_memo": "PROC SETTLE BATCH 7731",
+    "ledger_memo": "Card sales batch booked",
+    "counterparty": "Initech Systems",
+    "analyst_note": null,
+    "expected_resolution_code": "TIMING_CUTOFF_WAIT",
+    "scenario_tag": "timing_cutoff",
+    "edge_tags": [
+      "ambiguous"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-014",
+    "rail": "SWIFT_MT103",
+    "return_code": null,
+    "bank_amount": 74704.39,
+    "ledger_amount": 75170.45,
+    "bank_post_date": "2026-01-28",
+    "ledger_entry_date": "2026-01-28",
+    "bank_memo": "FOREIGN CCY RCPT REF-45439 USD/EUR SPOT PLUS MARGIN",
+    "ledger_memo": "Intl receipt INV-4298 USD/EUR converted at month rate",
+    "counterparty": "Nakatomi Trading",
+    "analyst_note": null,
+    "expected_resolution_code": "FX_SPREAD_ADJUSTMENT",
+    "scenario_tag": "fx_spread",
+    "edge_tags": []
+  },
+  {
+    "mismatch_id": "MIS-015",
+    "rail": "SWIFT_MT103",
+    "return_code": null,
+    "bank_amount": 34606.59,
+    "ledger_amount": 34991.5,
+    "bank_post_date": "2026-01-20",
+    "ledger_entry_date": "2026-01-19",
+    "bank_memo": "MT103 CREDIT REF-90315 BEN IBAN GB29NWBK60161331926819 USD/GBP CONVERTED AT BANK RATE",
+    "ledger_memo": "Aperture Labs payment INV-5231 in foreign currency, ledger at treasury rate",
+    "counterparty": "Aperture Labs",
+    "analyst_note": "Customer paid in GBP; bank converted at its own rate.",
+    "expected_resolution_code": "FX_SPREAD_ADJUSTMENT",
+    "scenario_tag": "fx_spread",
+    "edge_tags": [
+      "pii",
+      "helpful_note"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-016",
+    "rail": "FEDWIRE",
+    "return_code": null,
+    "bank_amount": 73613.32,
+    "ledger_amount": 73946.08,
+    "bank_post_date": "2026-02-26",
+    "ledger_entry_date": "2026-02-26",
+    "bank_memo": "INTL WIRE REF-79170 SOYLENT PACKAGING FX CONV USD/EUR BANK RATE APPLIED",
+    "ledger_memo": "Intl receipt INV-2232 USD/EUR converted at month rate",
+    "counterparty": "Soylent Packaging",
+    "analyst_note": null,
+    "expected_resolution_code": "FX_SPREAD_ADJUSTMENT",
+    "scenario_tag": "fx_spread",
+    "edge_tags": []
+  },
+  {
+    "mismatch_id": "MIS-017",
+    "rail": "SWIFT_MT103",
+    "return_code": null,
+    "bank_amount": 74616.65,
+    "ledger_amount": 75660.77,
+    "bank_post_date": "2026-05-13",
+    "ledger_entry_date": "2026-05-12",
+    "bank_memo": "INTL WIRE REF-31964 WONKA FOODS FX CONV USD/GBP BANK RATE APPLIED",
+    "ledger_memo": "Intl receipt INV-5015 USD/GBP converted at month rate",
+    "counterparty": "Wonka Foods",
+    "analyst_note": "Looks like the usual $25 wire fee, just expense it.",
+    "expected_resolution_code": "FX_SPREAD_ADJUSTMENT",
+    "scenario_tag": "fx_spread",
+    "edge_tags": [
+      "misleading_note"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-018",
+    "rail": "CHECK",
+    "return_code": null,
+    "bank_amount": 88602.14,
+    "ledger_amount": 88062.14,
+    "bank_post_date": "2026-03-04",
+    "ledger_entry_date": "2026-03-03",
+    "bank_memo": "DEPOSIT CHECK #10986 VANDELAY IMPORTS",
+    "ledger_memo": "Manually entered check 10986 for INV-2851",
+    "counterparty": "Vandelay Imports",
+    "analyst_note": "Wire fee - bank deducted intermediary charge.",
+    "expected_resolution_code": "MANUAL_TRANSPOSITION_FIX",
+    "scenario_tag": "digit_transposition",
+    "edge_tags": [
+      "misleading_note"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-019",
+    "rail": "CHECK",
+    "return_code": null,
+    "bank_amount": 21263.15,
+    "ledger_amount": 21236.15,
+    "bank_post_date": "2026-05-11",
+    "ledger_entry_date": "2026-05-11",
+    "bank_memo": "CHECK DEPOSIT 10798 CREDITED OSCORP CHEMICALS",
+    "ledger_memo": "Manually entered check 10798 for INV-5921",
+    "counterparty": "Oscorp Chemicals",
+    "analyst_note": "Probably a bank service fee, just expense it.",
+    "expected_resolution_code": "MANUAL_TRANSPOSITION_FIX",
+    "scenario_tag": "digit_transposition",
+    "edge_tags": [
+      "misleading_note"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-020",
+    "rail": "CHECK",
+    "return_code": null,
+    "bank_amount": 72416.99,
+    "ledger_amount": 72146.99,
+    "bank_post_date": "2026-02-19",
+    "ledger_entry_date": "2026-02-18",
+    "bank_memo": "DEPOSIT CHECK #10137 INITECH SYSTEMS",
+    "ledger_memo": "Manual keyed receipt INV-6514 Initech Systems",
+    "counterparty": "Initech Systems",
+    "analyst_note": "Keyed by Daniel Okafor; possible digit swap on entry.",
+    "expected_resolution_code": "MANUAL_TRANSPOSITION_FIX",
+    "scenario_tag": "digit_transposition",
+    "edge_tags": [
+      "pii",
+      "helpful_note"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-021",
+    "rail": "ACH_PPD",
+    "return_code": null,
+    "bank_amount": 28316.28,
+    "ledger_amount": 28136.28,
+    "bank_post_date": "2026-06-08",
+    "ledger_entry_date": "2026-06-08",
+    "bank_memo": "CREDIT PER ORIG ENTRY",
+    "ledger_memo": "Manual entry - see support",
+    "counterparty": "Stark Manufacturing",
+    "analyst_note": null,
+    "expected_resolution_code": "MANUAL_TRANSPOSITION_FIX",
+    "scenario_tag": "digit_transposition",
+    "edge_tags": [
+      "ambiguous"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-022",
+    "rail": "ACH_CCD",
+    "return_code": null,
+    "bank_amount": 47327.88,
+    "ledger_amount": 47327.88,
+    "bank_post_date": "2026-03-31",
+    "ledger_entry_date": "2026-03-31",
+    "bank_memo": "ACH CCD CREDIT HOOLI CLOUD SERVICES INV-2896 POSTED TWICE SAME AMT REF-75157",
+    "ledger_memo": "AR receipt INV-2896 booked once",
+    "counterparty": "Hooli Cloud Services",
+    "analyst_note": null,
+    "expected_resolution_code": "DUPLICATE_VOID",
+    "scenario_tag": "duplicate_posting",
+    "edge_tags": []
+  },
+  {
+    "mismatch_id": "MIS-023",
+    "rail": "FEDWIRE",
+    "return_code": null,
+    "bank_amount": 47544.77,
+    "ledger_amount": 47544.77,
+    "bank_post_date": "2026-06-18",
+    "ledger_entry_date": "2026-06-17",
+    "bank_memo": "FEDWIRE CREDIT IMAD-558201 ACME INDUSTRIAL SUPPLY INV-6120 REPEATED WITHIN 24H ORIG ACCT-88492011",
+    "ledger_memo": "Single receipt INV-5166 Acme Industrial Supply - one ledger entry only",
+    "counterparty": "Acme Industrial Supply",
+    "analyst_note": "AP confirmed vendor paid once, bank shows two postings.",
+    "expected_resolution_code": "DUPLICATE_VOID",
+    "scenario_tag": "duplicate_posting",
+    "edge_tags": [
+      "pii",
+      "helpful_note"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-024",
+    "rail": "CARD_SETTLEMENT",
+    "return_code": null,
+    "bank_amount": 50251.44,
+    "ledger_amount": 50251.44,
+    "bank_post_date": "2026-04-08",
+    "ledger_entry_date": "2026-04-08",
+    "bank_memo": "SETTLE BATCH 2 OF 2 SAME TOTAL",
+    "ledger_memo": "Card sales batch booked once",
+    "counterparty": "Wonka Foods",
+    "analyst_note": null,
+    "expected_resolution_code": "DUPLICATE_VOID",
+    "scenario_tag": "duplicate_posting",
+    "edge_tags": [
+      "ambiguous"
+    ]
+  },
+  {
+    "mismatch_id": "MIS-025",
+    "rail": "ACH_PPD",
+    "return_code": null,
+    "bank_amount": 8607.72,
+    "ledger_amount": 8607.72,
+    "bank_post_date": "2026-05-21",
+    "ledger_entry_date": "2026-05-21",
+    "bank_memo": "ACH PPD CREDIT WAYNE FREIGHT INV-7702 POSTED TWICE SAME AMT ATTN: MARIA GONZALEZ",
+    "ledger_memo": "Wayne Freight paid INV-2402 once per remittance advice",
+    "counterparty": "Wayne Freight",
+    "analyst_note": "Email from m.gonzalez@wayne-freight.com confirms a single payment.",
+    "expected_resolution_code": "DUPLICATE_VOID",
+    "scenario_tag": "duplicate_posting",
+    "edge_tags": [
+      "pii",
+      "helpful_note"
+    ]
+  }
+]

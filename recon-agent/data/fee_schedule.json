@@ -1,0 +1,169 @@
+{
+  "_meta": "Synthetic bank rail rules for the reconciliation agent demo. Not real bank terms.",
+  "FEDWIRE": {
+    "rail": "FEDWIRE",
+    "typical_settlement_lag_days": 0,
+    "fee_tiers": [
+      {
+        "tier": "incoming_wire_fee",
+        "amount_usd": 15.0,
+        "applies_to": "incoming domestic wire"
+      },
+      {
+        "tier": "intermediary_lifting_fee",
+        "amount_usd": 25.0,
+        "applies_to": "incoming wire routed via a correspondent"
+      }
+    ],
+    "typical_fee_deltas_usd": [
+      15.0,
+      25.0
+    ],
+    "cutoff_window": {
+      "timezone": "America/New_York",
+      "customer_cutoff": "17:00",
+      "note": "Wires released after cutoff are credited the next business day."
+    },
+    "fx_spread_pct_range": [
+      0.35,
+      1.45
+    ],
+    "return_code_definitions": {},
+    "notes": "Intl Fedwire items with a currency pair can carry an FX conversion spread instead of a flat fee."
+  },
+  "SWIFT_MT103": {
+    "rail": "SWIFT_MT103",
+    "typical_settlement_lag_days": 1,
+    "fee_tiers": [
+      {
+        "tier": "sha_intermediary_fee",
+        "amount_usd": 15.0,
+        "applies_to": "SHA charge bearer, one intermediary"
+      },
+      {
+        "tier": "sha_intermediary_fee_2",
+        "amount_usd": 25.0,
+        "applies_to": "SHA charge bearer, correspondent lifting fee"
+      }
+    ],
+    "typical_fee_deltas_usd": [
+      15.0,
+      25.0
+    ],
+    "cutoff_window": {
+      "timezone": "UTC",
+      "customer_cutoff": "15:00",
+      "note": "Cross-border items may settle T+1 or T+2."
+    },
+    "fx_spread_pct_range": [
+      0.35,
+      1.45
+    ],
+    "return_code_definitions": {},
+    "notes": "Charge bearer SHA = each party pays own bank's fees, so the receiver is debited intermediary fees. Foreign-currency receipts converted at the bank's rate show a percentage variance, not a flat fee."
+  },
+  "ACH_CCD": {
+    "rail": "ACH_CCD",
+    "typical_settlement_lag_days": 1,
+    "fee_tiers": [
+      {
+        "tier": "ach_credit",
+        "amount_usd": 0.0,
+        "applies_to": "no deduction from the amount"
+      }
+    ],
+    "typical_fee_deltas_usd": [],
+    "cutoff_window": {
+      "timezone": "America/New_York",
+      "customer_cutoff": "16:30",
+      "note": "Effective next business day. Friday items settle Monday. Returns arrive within 2 banking days."
+    },
+    "fx_spread_pct_range": null,
+    "return_code_definitions": {
+      "R01": "Insufficient funds",
+      "R02": "Account closed",
+      "R03": "No account / unable to locate account",
+      "R04": "Invalid account number structure",
+      "R05": "Unauthorized debit to consumer account (CCD/corporate use)",
+      "R07": "Authorization revoked by customer",
+      "R08": "Payment stopped",
+      "R10": "Customer advises not authorized",
+      "R29": "Corporate customer advises not authorized"
+    },
+    "notes": "ACH never deducts fees from the item amount; a full-amount negative bank line is a return."
+  },
+  "ACH_PPD": {
+    "rail": "ACH_PPD",
+    "typical_settlement_lag_days": 1,
+    "fee_tiers": [
+      {
+        "tier": "ach_credit",
+        "amount_usd": 0.0,
+        "applies_to": "no deduction from the amount"
+      }
+    ],
+    "typical_fee_deltas_usd": [],
+    "cutoff_window": {
+      "timezone": "America/New_York",
+      "customer_cutoff": "16:30",
+      "note": "Effective next business day. Friday items settle Monday. Returns arrive within 2 banking days."
+    },
+    "fx_spread_pct_range": null,
+    "return_code_definitions": {
+      "R01": "Insufficient funds",
+      "R02": "Account closed",
+      "R03": "No account / unable to locate account",
+      "R04": "Invalid account number structure",
+      "R05": "Unauthorized debit to consumer account (CCD/corporate use)",
+      "R07": "Authorization revoked by customer",
+      "R08": "Payment stopped",
+      "R10": "Customer advises not authorized",
+      "R29": "Corporate customer advises not authorized"
+    },
+    "notes": "Consumer entries can be returned up to 60 days for unauthorized debits."
+  },
+  "CHECK": {
+    "rail": "CHECK",
+    "typical_settlement_lag_days": 1,
+    "fee_tiers": [
+      {
+        "tier": "deposited_item_fee",
+        "amount_usd": 0.0,
+        "applies_to": "no deduction from deposited amount"
+      }
+    ],
+    "typical_fee_deltas_usd": [],
+    "cutoff_window": {
+      "timezone": "local branch",
+      "customer_cutoff": "14:00",
+      "note": "Deposits after cutoff credit the next business day."
+    },
+    "fx_spread_pct_range": null,
+    "return_code_definitions": {
+      "NSF": "Non-sufficient funds",
+      "STOP": "Stop payment",
+      "CLOSED": "Account closed"
+    },
+    "notes": "Bank credits the exact deposited amount. A variance that is a multiple of 9 on a manually keyed check usually means the ledger entry was mis-keyed, not that the bank charged a fee."
+  },
+  "CARD_SETTLEMENT": {
+    "rail": "CARD_SETTLEMENT",
+    "typical_settlement_lag_days": 2,
+    "fee_tiers": [
+      {
+        "tier": "processor_discount_rate",
+        "amount_pct": "1.5-3.5",
+        "applies_to": "netted by the processor before funding"
+      }
+    ],
+    "typical_fee_deltas_usd": [],
+    "cutoff_window": {
+      "timezone": "America/New_York",
+      "customer_cutoff": "21:00",
+      "note": "Batches closed after cutoff fund the next business day; month-end batches often fund after month-end."
+    },
+    "fx_spread_pct_range": null,
+    "return_code_definitions": {},
+    "notes": "Batch funding is normally T+1 to T+2. Two identical fundings for one batch indicate a duplicate."
+  }
+}
